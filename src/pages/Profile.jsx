@@ -262,7 +262,7 @@ const Profile = () => {
       )}
 
       <div className="pt-6">
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="max-w-4xl mx-auto px-4">
           
           <ProfileHeader
             user={user}
@@ -337,7 +337,7 @@ const Profile = () => {
         </div>
       </div>
       
-      <main className="max-w-5xl mx-auto px-4 mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="max-w-4xl mx-auto px-4 mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="space-y-4">
           <div className="bg-cool-gray rounded-xl border border-sky-200 p-4 shadow-sm">
             <h3 className="text-xs font-bold text-slate-muted uppercase tracking-widest mb-4 flex items-center gap-2">
@@ -470,7 +470,7 @@ const Profile = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
       <EditProfileModal isOpen={isEditProfileOpen} onClose={() => setIsEditProfileOpen(false)} user={user} onUpdate={(u) => setUser(u)} />
       <FollowersModal isOpen={isFollowersModalOpen} onClose={() => setIsFollowersModalOpen(false)} followers={followersList} />

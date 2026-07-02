@@ -18,7 +18,7 @@ const ProfileHeader = ({ user, onEditLinks, onEditProfile, onFollow, onViewFollo
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4">
+    <div className="w-full">
       <div className="relative bg-cool-gray border border-sky-200 rounded-[2rem] shadow-[0_35px_60px_-40px_rgba(56,189,248,0.16)] overflow-hidden">
         <div className="h-32 md:h-44 bg-gradient-to-br from-sky-600 via-sky-700 to-blue-600 border-b border-sky-200" />
 

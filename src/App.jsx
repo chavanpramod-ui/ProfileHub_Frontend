@@ -26,13 +26,11 @@ const AppLayout = ({ children }) => {
   const shouldShowSidebar = !hideSidebarRoutes.includes(location.pathname);
 
   return (
-    <div className="bg-light-frost min-h-screen text-charcoal flex flex-col md:flex">
-      {/* Desktop Sidebar - hidden on mobile */}
-      {shouldShowSidebar && <div className="hidden md:block">
-        <Sidebar />
-      </div>}
+    <div className="bg-light-frost min-h-screen text-charcoal min-w-0 overflow-x-hidden relative">
+      {/* Desktop Sidebar - fixed position */}
+      {shouldShowSidebar && <Sidebar />}
       
-      <main className={`flex-1 w-full transition-all duration-300 pb-24 md:pb-0 ${shouldShowSidebar ? 'md:ml-72' : ''}`}>
+      <main className={`w-full transition-all duration-300 pb-24 md:pb-0 ${shouldShowSidebar ? 'md:pl-72' : ''}`}>
         {children}
       </main>
       
