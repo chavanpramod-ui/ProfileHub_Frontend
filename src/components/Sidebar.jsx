@@ -39,10 +39,10 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="hidden md:flex fixed top-0 left-0 h-screen w-72 bg-slate-950 border-r border-slate-800 shadow-[0_25px_60px_-30px_rgba(15,23,42,0.65)] flex-col z-50">
+    <aside className="hidden md:flex fixed top-0 left-0 h-screen w-72 bg-gradient-to-b from-slate-900 via-[#0a1120] to-slate-950 border-r border-slate-800/80 shadow-[0_0_50px_rgba(0,0,0,0.6)] flex-col z-50 text-slate-100">
       
       {/* Brand Header */}
-      <div className="p-6 border-b border-slate-900 bg-gradient-to-br from-[#0f4c81] to-[#1663b4]">
+      <div className="p-6 border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md">
         <BrandLogo className="text-white" />
       </div>
 
@@ -56,27 +56,27 @@ const Sidebar = () => {
             <button
               key={item.name}
               onClick={item.action}
-              className={`w-full flex items-center gap-4 px-4 py-4 rounded-3xl transition-all duration-200 ${
+              className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all duration-200 group ${
                 active 
-                  ? 'bg-[#112c56] text-white font-semibold shadow-lg' 
-                  : 'text-slate-300 hover:bg-cool-gray/10 hover:text-white'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold shadow-lg shadow-blue-600/30 border border-blue-400/30' 
+                  : 'text-slate-200 hover:bg-slate-800/60 hover:text-white border border-transparent'
               }`}
             >
-              <Icon size={24} className={active ? 'text-white' : 'text-slate-muted'} />
-              <span className="text-lg">{item.name}</span>
+              <Icon size={22} className={`transition-transform duration-200 group-hover:scale-110 ${active ? 'text-white' : 'text-sky-400 group-hover:text-sky-300'}`} />
+              <span className="text-base font-semibold tracking-wide">{item.name}</span>
             </button>
           );
         })}
       </div>
 
       {/* Logout Button at the Bottom */}
-      <div className="p-5 border-t border-slate-900">
+      <div className="p-5 border-t border-slate-800/80 bg-slate-950/40">
         <button 
           onClick={handleLogout}
-          className="w-full flex items-center gap-4 px-4 py-4 text-[#f97316] hover:bg-cool-gray/10 rounded-3xl transition-all font-semibold"
+          className="w-full flex items-center gap-4 px-4 py-3.5 text-rose-400 hover:bg-rose-500/15 hover:text-rose-300 border border-transparent hover:border-rose-500/30 rounded-2xl transition-all font-bold group"
         >
-          <LogOut size={24} />
-          <span className="text-lg">Logout</span>
+          <LogOut size={22} className="transition-transform duration-200 group-hover:-translate-x-1" />
+          <span className="text-base tracking-wide">Logout</span>
         </button>
       </div>
       
