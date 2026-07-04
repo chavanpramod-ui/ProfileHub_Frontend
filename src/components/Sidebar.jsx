@@ -39,15 +39,15 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="hidden md:flex fixed top-0 left-0 h-screen w-72 bg-gradient-to-b from-slate-900 via-[#0a1120] to-slate-950 border-r border-slate-800/80 shadow-[0_0_50px_rgba(0,0,0,0.6)] flex-col z-50 text-slate-100">
+    <aside className="hidden md:flex fixed top-0 left-0 h-screen w-72 bg-gradient-to-b from-[#111318] via-[#16181f] to-[#0d0f12] border-r border-[#d4af37]/25 shadow-[0_0_60px_rgba(0,0,0,0.7)] flex-col z-50 text-slate-100">
       
       {/* Brand Header */}
-      <div className="p-6 border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md">
-        <BrandLogo className="text-white" />
+      <div className="p-6 border-b border-[#d4af37]/20 bg-[#16181f]/60 backdrop-blur-md">
+        <BrandLogo className="gold text-white" />
       </div>
 
       {/* Main Navigation Links */}
-      <div className="flex-1 py-6 px-5 space-y-2 overflow-y-auto">
+      <div className="flex-1 py-6 px-5 space-y-2.5 overflow-y-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.path);
@@ -58,11 +58,11 @@ const Sidebar = () => {
               onClick={item.action}
               className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all duration-200 group ${
                 active 
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold shadow-lg shadow-blue-600/30 border border-blue-400/30' 
-                  : 'text-slate-200 hover:bg-slate-800/60 hover:text-white border border-transparent'
+                  ? 'bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-slate-950 font-extrabold shadow-[0_4px_25px_-4px_rgba(212,175,55,0.4)] border border-[#fef08a]/50' 
+                  : 'text-slate-300 hover:text-[#f3e5ab] hover:bg-gradient-to-r hover:from-[#1f222b] hover:to-transparent border border-transparent hover:border-[#d4af37]/30'
               }`}
             >
-              <Icon size={22} className={`transition-transform duration-200 group-hover:scale-110 ${active ? 'text-white' : 'text-sky-400 group-hover:text-sky-300'}`} />
+              <Icon size={22} className={`transition-transform duration-200 group-hover:scale-110 ${active ? 'text-slate-950' : 'text-[#c5a059] group-hover:text-[#f3e5ab]'}`} />
               <span className="text-base font-semibold tracking-wide">{item.name}</span>
             </button>
           );
@@ -70,10 +70,10 @@ const Sidebar = () => {
       </div>
 
       {/* Logout Button at the Bottom */}
-      <div className="p-5 border-t border-slate-800/80 bg-slate-950/40">
+      <div className="p-5 border-t border-[#d4af37]/20 bg-[#0d0f12]/60">
         <button 
           onClick={handleLogout}
-          className="w-full flex items-center gap-4 px-4 py-3.5 text-rose-400 hover:bg-rose-500/15 hover:text-rose-300 border border-transparent hover:border-rose-500/30 rounded-2xl transition-all font-bold group"
+          className="w-full flex items-center gap-4 px-4 py-3.5 text-[#f59e0b] hover:bg-amber-500/15 hover:text-[#fcd34d] border border-transparent hover:border-amber-500/30 rounded-2xl transition-all font-bold group"
         >
           <LogOut size={22} className="transition-transform duration-200 group-hover:-translate-x-1" />
           <span className="text-base tracking-wide">Logout</span>

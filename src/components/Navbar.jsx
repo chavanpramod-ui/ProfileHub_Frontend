@@ -28,7 +28,7 @@ const Navbar = () => {
   ];
 
   return (
-    <div className="bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/80 px-4 py-2.5 flex items-center justify-between shadow-[0_-10px_40px_rgba(0,0,0,0.5)] pb-safe text-slate-100">
+    <div className="bg-[#111318]/95 backdrop-blur-xl border-t border-[#d4af37]/25 px-4 py-2.5 flex items-center justify-between shadow-[0_-10px_40px_rgba(0,0,0,0.6)] pb-safe text-slate-100">
       
       {/* Map through the standard navigation items */}
       {navItems.map((item) => {
@@ -41,7 +41,7 @@ const Navbar = () => {
             key={item.label}
             onClick={() => navigate(item.path)}
             className={`flex flex-col items-center p-2 rounded-xl transition-all ${
-              isActive ? 'text-sky-400 bg-slate-800/80 font-bold scale-105' : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+              isActive ? 'text-[#f3e5ab] bg-gradient-to-tr from-[#d4af37]/20 to-[#aa7c11]/20 font-bold scale-105 border border-[#d4af37]/40' : 'text-slate-300 hover:text-[#f3e5ab] hover:bg-[#1f222b]/60'
             }`}
           >
             <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
@@ -50,11 +50,11 @@ const Navbar = () => {
       })}
       
       {/* --- MOBILE LOGOUT BUTTON --- */}
-      <div className="w-[1px] h-6 bg-slate-800 mx-1"></div> {/* Separator Line */}
+      <div className="w-[1px] h-6 bg-[#d4af37]/20 mx-1"></div> {/* Separator Line */}
       
       <button
         onClick={handleLogout}
-        className="flex flex-col items-center p-2 text-rose-400 hover:text-rose-300 hover:bg-rose-500/15 rounded-xl transition-all"
+        className="flex flex-col items-center p-2 text-[#f59e0b] hover:text-[#fcd34d] hover:bg-amber-500/15 rounded-xl transition-all"
         title="Logout"
       >
         <LogOut size={22} strokeWidth={2.5} />
