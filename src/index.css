@@ -18,54 +18,84 @@ body {
 }
 
 /* ==========================================================================
-   PREMIUM GLOBAL HOVER & INTERACTIVE EFFECTS
+   ULTRA-PREMIUM VIP GOLDEN & SILVER HOVER & INTERACTIVE SYSTEM
    ========================================================================== */
 
-/* Smooth universal transition for cards, containers, and interactive elements */
-div, button, a, input, textarea, select, img {
-  transition-property: transform, box-shadow, border-color, filter, background-color;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  transition-duration: 250ms;
+/* Universal fluid easing with hardware acceleration for silky 120fps animations */
+div, button, a, input, textarea, select, img, span, svg {
+  transition-property: transform, box-shadow, border-color, filter, background-color, opacity, color;
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  transition-duration: 300ms;
 }
 
-/* --- 1. Premium Card & Container Elevation --- */
-/* Targets cards with rounded borders to elevate and cast a soft blue glow on hover */
-div.bg-cool-gray[class*="rounded-"]:not(header *):not(nav *):not(.sticky):hover,
-div[class*="shadow-sm"]:not(header *):not(nav *):not(.sticky):hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.12), 0 0 0 1px rgba(59, 130, 246, 0.25);
+/* --- 1. VIP Card & Container 3D Elevation & Golden Sheen --- */
+/* Elevates content cards with a floating 3D effect, champagne-silver glowing border, and soft luxury shadow */
+div.bg-cool-gray[class*="rounded-"]:not(header *):not(nav *):not(aside *):not(.sticky):hover,
+div[class*="shadow-sm"]:not(header *):not(nav *):not(aside *):not(.sticky):hover,
+div[class*="shadow-md"]:not(header *):not(nav *):not(aside *):not(.sticky):hover {
+  transform: translateY(-6px) scale(1.008);
+  box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.22), 0 0 0 1.5px rgba(212, 175, 55, 0.4), 0 10px 30px -5px rgba(212, 175, 55, 0.18) !important;
+  border-color: rgba(243, 229, 171, 0.5);
+  z-index: 10;
 }
 
-/* --- 2. Tactile Button & Link Hover States --- */
+/* --- 2. Tactile VIP Button & Link Magnet Hover States --- */
 button:hover, a:hover {
-  transform: translateY(-1.5px);
+  transform: translateY(-2.5px) scale(1.02);
 }
 
 button:active, a:active {
-  transform: translateY(0) scale(0.96);
+  transform: translateY(0) scale(0.95);
+  transition-duration: 100ms;
 }
 
-/* Primary buttons get an electric neon glow when hovered */
+/* Action buttons get a luminous golden-champagne VIP glow when hovered */
 button[class*="bg-deep-blue"]:hover, 
 button[class*="bg-sky-"]:hover, 
 button[class*="bg-blue-"]:hover,
+button[class*="bg-gradient"]:hover,
 a[class*="bg-deep-blue"]:hover {
-  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
-  filter: brightness(1.08);
+  box-shadow: 0 12px 28px -6px rgba(212, 175, 55, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.12) contrast(1.05);
 }
 
-/* --- 3. Interactive Inputs & Search Bars --- */
+/* Secondary & Ghost buttons get a subtle silver-gold sheen */
+button[class*="bg-cool-gray"]:hover,
+button[class*="border"]:hover {
+  border-color: rgba(212, 175, 55, 0.5) !important;
+  box-shadow: 0 6px 20px -4px rgba(212, 175, 55, 0.2);
+}
+
+/* --- 3. Interactive Inputs, Search Bars & Textareas --- */
 input:hover, textarea:hover, select:hover {
-  border-color: #60a5fa !important;
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15), 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+  transform: translateY(-1px);
 }
 
 input:focus, textarea:focus, select:focus {
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18) !important;
+  border-color: #f3e5ab !important;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.3), 0 10px 25px -5px rgba(212, 175, 55, 0.15) !important;
+  transform: translateY(-1.5px);
 }
 
-/* --- 4. Subtle Avatar & Image Micro-Zoom --- */
-div:hover > img.rounded-full {
-  transform: scale(1.08);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+/* --- 4. Luxury Avatar & Badge Micro-Zoom & Gold Ring --- */
+div:hover > img.rounded-full,
+button:hover > img.rounded-full {
+  transform: scale(1.12) rotate(-2deg);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.4), 0 0 0 2.5px #f3e5ab !important;
+}
+
+/* --- 5. Interactive Icon Micro-Animations --- */
+/* Icons inside cards and buttons subtly pop and glow on hover */
+button:hover svg, a:hover svg, div[class*="cursor-pointer"]:hover svg {
+  transform: scale(1.15);
+  filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.4));
+}
+
+/* --- 6. Smooth List & Card Item Slide --- */
+/* Interactive rows smoothly slide forward slightly when hovered */
+div[class*="hover:bg-"]:hover,
+li:hover {
+  transform: translateX(4px);
 }
