@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios'; // <-- Imported axios
 import AchievementPost from '../components/AchievementPost';
-import PostActions from '../components/PostActions'; 
+import PostActions from '../components/PostActions';
+import PriorityQueue from '../components/PriorityQueue';
 import { Loader2, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import BrandLogo from '../components/BrandLogo';
@@ -81,6 +82,9 @@ const Home = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-charcoal">Discover Professional Milestones</h2>
           <p className="text-slate-muted text-xs md:text-sm mt-1 font-medium">Trending updates from the developer community.</p>
         </div>
+
+        {/* Mission Control: Priority Queue */}
+        <PriorityQueue />
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 text-sky-700">
